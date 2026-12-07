@@ -1,0 +1,35 @@
+# Directorios locales de Terraform
+.terraform/
+
+# Archivos de estado
+*.tfstate
+*.tfstate.*
+
+# Variables y configuraciones sensibles
+*.tfvars
+*.tfvars.json
+
+# Archivos de errores
+crash.log
+crash.*.log
+
+# Planes de ejecución
+*.tfplan
+
+# Configuraciones locales
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+
+# Configuración CLI
+.terraformrc
+terraform.rc
+
+# Variables de entorno
+.env
+.env.*
+
+# Archivos de ejemplo permitidos
+!terraform.tfvars.example
+!.env.example
