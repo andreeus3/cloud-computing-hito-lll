@@ -23,3 +23,13 @@ variable "allowed_client_cidr" {
   description = "CIDR block allowed to access the microservices"
   type        = string
 }
+
+variable "secondary_private_subnet_cidr" {
+  description = "CIDR block of the secondary private subnet"
+  type        = string
+}
+
+variable "secondary_availability_zone" {
+  description = "Availability zone for the secondary private subnet"
+  type        = string
+}

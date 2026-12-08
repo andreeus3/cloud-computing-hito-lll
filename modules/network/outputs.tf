@@ -13,6 +13,11 @@ output "private_subnet_id" {
   value       = aws_subnet.private.id
 }
 
+output "secondary_private_subnet_id" {
+  description = "Subnet private for BBDD secondary"
+  value       = aws_subnet.private_secondary.id
+}
+
 output "bus_security_group_id" {
   description = "Bus security group"
   value       = aws_security_group.bus.id

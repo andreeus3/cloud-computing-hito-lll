@@ -63,6 +63,11 @@ resource "aws_route_table_association" "private" {
   route_table_id = aws_route_table.private.id
 }
 
+resource "aws_route_table_association" "private_secondary" {
+  subnet_id      = aws_subnet.private_secondary.id
+  route_table_id = aws_route_table.private.id
+}
+
 resource "aws_security_group" "bus" {
   name        = "mibus-bus-sg"
   description = "Security group for bus"
@@ -151,3 +156,14 @@ resource "aws_vpc_security_group_egress_rule" "user_outbound" {
 
 #PostgreSQL no necesita egress porque es un stateful, puede responder las conexiones entrantes sin una regla de salida
 
+#Capa de subredprivada para la BBDD
+
+resource "aws_subnet" "private_secondary" {
+  vpc_id                  = aws_vpc.main.id
+  cidr_block              = var.secondary_private_subnet_cidr
+  availability_zone       = var.secondary_availability_zone
+  map_public_ip_on_launch = false
+  tags = {
+    Name = "mibus-private-subnet-secondary"
+  }
+}
