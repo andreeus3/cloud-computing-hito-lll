@@ -41,6 +41,7 @@ resource "aws_instance" "bus" {
   vpc_security_group_ids      = [var.bus_security_group_id]
   associate_public_ip_address = var.associate_public_ip_address
   iam_instance_profile        = aws_iam_instance_profile.ec2_ssm.name
+  user_data                   = file("${path.module}/scripts/bootstrap.sh")
   root_block_device {
     volume_size           = var.root_volume_size
     volume_type           = var.root_volume_type
@@ -51,6 +52,13 @@ resource "aws_instance" "bus" {
     http_endpoint = "enabled"
     http_tokens   = "required"
   }
+  credit_specification {
+    cpu_credits = "standard"
+  }
+
+  tags = {
+    Name = var.bus_instance_name
+  }
 }
 
 resource "aws_instance" "user" {
@@ -60,6 +68,7 @@ resource "aws_instance" "user" {
   vpc_security_group_ids      = [var.user_security_group_id]
   associate_public_ip_address = var.associate_public_ip_address
   iam_instance_profile        = aws_iam_instance_profile.ec2_ssm.name
+  user_data                   = file("${path.module}/scripts/bootstrap.sh")
   depends_on                  = [aws_iam_role_policy_attachment.ec2_ssm]
   root_block_device {
     volume_size           = var.root_volume_size
@@ -73,5 +82,9 @@ resource "aws_instance" "user" {
   }
   tags = {
     Name = var.user_instance_name
+  }
+
+  credit_specification {
+    cpu_credits = "standard"
   }
 }

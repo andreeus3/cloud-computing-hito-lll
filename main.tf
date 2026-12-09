@@ -32,3 +32,17 @@ module "persistence" {
   db_master_password            = var.db_master_password
   availability_zone             = var.availability_zone
 }
+
+module "compute" {
+  source                      = "./modules/compute"
+  bus_instance_name           = var.bus_instance_name
+  user_instance_name          = var.user_instance_name
+  instance_type               = var.instance_type
+  root_volume_size            = var.root_volume_size
+  root_volume_type            = var.root_volume_type
+  root_volume_encrypted       = var.root_volume_encrypted
+  associate_public_ip_address = var.associate_public_ip_address
+  public_subnet_id            = module.network.public_subnet_id
+  bus_security_group_id       = module.network.bus_security_group_id
+  user_security_group_id      = module.network.user_security_group_id
+}

@@ -105,3 +105,39 @@ variable "db_master_password" {
   type        = string
   sensitive   = true
 }
+
+#EC2 Asignación de variables para bus y user
+variable "bus_instance_name" {
+  description = "Name of the BusService EC2 instance"
+  type        = string
+}
+
+variable "user_instance_name" {
+  description = "Name of the UserService EC2 instance"
+  type        = string
+}
+
+variable "instance_type" {
+  description = "EC2 instance type"
+  type        = string
+}
+
+variable "root_volume_size" {
+  description = "Root volume size in GiB"
+  type        = number
+}
+
+variable "root_volume_type" {
+  description = "Root volume storage type"
+  type        = string
+}
+
+variable "root_volume_encrypted" {
+  description = "Enable root volume encryption"
+  type        = bool
+}
+
+variable "associate_public_ip_address" {
+  description = "Enable public IP address assignment"
+  type        = bool
+}
