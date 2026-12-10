@@ -35,7 +35,7 @@ resource "aws_iam_instance_profile" "ec2_ssm" {
 }
 
 resource "aws_instance" "bus" {
-  ami                         = data.aws_ssm_parameter.amazon_linux.value
+  ami                         = var.ami_id
   instance_type               = var.instance_type
   subnet_id                   = var.public_subnet_id
   vpc_security_group_ids      = [var.bus_security_group_id]
@@ -62,7 +62,7 @@ resource "aws_instance" "bus" {
 }
 
 resource "aws_instance" "user" {
-  ami                         = data.aws_ssm_parameter.amazon_linux.value
+  ami                         = var.ami_id
   instance_type               = var.instance_type
   subnet_id                   = var.public_subnet_id
   vpc_security_group_ids      = [var.user_security_group_id]

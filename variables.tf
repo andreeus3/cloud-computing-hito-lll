@@ -141,3 +141,8 @@ variable "associate_public_ip_address" {
   description = "Enable public IP address assignment"
   type        = bool
 }
+
+variable "ami_id" {
+  description = "AMI ID for MiBus EC2 instances"
+  type        = string
+}

@@ -45,4 +45,6 @@ module "compute" {
   public_subnet_id            = module.network.public_subnet_id
   bus_security_group_id       = module.network.bus_security_group_id
   user_security_group_id      = module.network.user_security_group_id
+  ami_id                      = var.ami_id
+  depends_on                  = [module.network]
 }
